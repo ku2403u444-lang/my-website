@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth; scroll-padding-top: 5rem;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arpita Ambad | Photographer & Visual Storyteller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #910F19;
+            --accent: #5B6333;
+            --bg-light: #F7F3EB;
+            --bg-dark: #121212;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--bg-dark);
+            transition: background-color 0.8s cubic-bezier(0.23, 1, 0.32, 1), color 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        html.dark body {
+            background-color: var(--bg-dark);
+            color: var(--bg-light);
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Fraunces', serif; }
+        .font-hand { font-family: 'Caveat', cursive; }
+
+        /* Textured Paper Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 9998;
+            mix-blend-mode: multiply;
+        }
+        html.dark body::before {
+            opacity: 0.08;
+            mix-blend-mode: screen;
+        }
+
+        .tape {
+            position: absolute;
+            width: 90px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(3px);
+            z-index: 20;
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.03);
+            border-left: 2px dashed rgba(0,0,0,0.05);
+            border-right: 2px dashed rgba(0,0,0,0.05);
+        }
+        
+        .stamp-circle {
+            width: 100px;
+            height: 100px;
+            border: 1px dashed var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Caveat', cursive;
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+        }
+
+        .editorial-title {
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+        }
+
+        .curtain-reveal {
+            overflow: hidden;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 0.15em;
+            margin-bottom: -0.15em;
+            vertical-align: bottom;
+        }
+        
+        .curtain-text {
+            display: block;
+            transform: translateY(115%);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        
+        .active .curtain-text, 
+        .curtain-reveal.active .curtain-text {
+            transform: translateY(0);
+        }
+
+        /* Continuous Noise Grain */
+        body::after {
+            content: "";
+            position: fixed;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 10003;
+            animation: noise 0.25s infinite;
+        }
+
+        @keyframes noise {
+            0% { transform: translate(0,0); }
+            10% { transform: translate(-2%,-2%); }
+            100% { transform: translate(2%,2%); }
+        }
+
+        /* Smooth Cursor */
+        #cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+        }
+        
+        #cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(145, 15, 25, 0.2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.4s ease, height 0.4s ease, background 0.4s ease;
+        }
+
+        #cursor-ring span {
+            font-size: 8px;
+            color: white;
+            opacity: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            #cursor-dot, #cursor-ring { display: none; }
+            * { cursor: auto !important; }
+            html { scroll-padding-top: 4.5rem; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^6.22.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="selection:bg-[#910F19] selection:text-white">
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"><span></span></div>
+    <div id="root"></div>
+
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const ringText = ring.querySelector('span');
+        
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+        let dotX = 0, dotY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            const tiltElements = document.querySelectorAll('.tilt-target');
+            tiltElements.forEach(el => {
+                const speed = el.dataset.speed || 40;
+                const moveX = (e.clientX - window.innerWidth/2) / speed;
+                const moveY = (e.clientY - window.innerHeight/2) / speed;
+                el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            });
+        });
+
+        function updateCursor() {
+            dotX += (mouseX - dotX) * 0.25;
+            dotY += (mouseY - dotY) * 0.25;
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+
+            dot.style.transform = `translate3d(${dotX - 3}px, ${dotY - 3}px, 0)`;
+            ring.style.transform = `translate3d(${ringX - (ring.offsetWidth/2)}px, ${ringY - (ring.offsetHeight/2)}px, 0)`;
+            
+            requestAnimationFrame(updateCursor);
+        }
+        updateCursor();
+
+        const handleMouseEnter = (e) => {
+            const el = e.currentTarget;
+            ring.style.width = '100px';
+            ring.style.height = '100px';
+            ring.style.background = 'rgba(145, 15, 25, 0.95)';
+            ring.style.borderColor = 'transparent';
+            if (el.dataset.cursor) {
+                ringText.textContent = el.dataset.cursor;
+                ringText.style.opacity = '1';
+            }
+            dot.style.opacity = '0';
+        };
+
+        const handleMouseLeave = () => {
+            ring.style.width = '36px';
+            ring.style.height = '36px';
+            ring.style.background = 'transparent';
+            ring.style.borderColor = 'rgba(145, 15, 25, 0.2)';
+            ringText.style.opacity = '0';
+            dot.style.opacity = '1';
+        };
+
+        const setupEventListeners = () => {
+            document.querySelectorAll('[data-cursor], a, button').forEach(el => {
+                el.addEventListener('mouseenter', handleMouseEnter);
+                el.addEventListener('mouseleave', handleMouseLeave);
+            });
+        };
+
+        const observer = new MutationObserver(setupEventListeners);
+        observer.observe(document.body, { childList: true, subtree: true });
+        setupEventListeners();
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
